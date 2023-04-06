@@ -6,7 +6,6 @@ This console application allows you to use OpenAI's GPT-3 API for text generatio
 
 - [Command Line Parameters](#command-line-parameters)
 - [Using the appSettings.json File](#using-the-appsettingsjson-file)
-- [Example Usage](#example-usage)
 
 ## Command Line Parameters
 
