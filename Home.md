@@ -15,9 +15,6 @@ Here is a list of the command-line parameters you can use with this application:
 - `base-domain`: The base URL for the OpenAI API.
 - `prompt`: The prompt for text generation (required).
 - `input`: The input text for processing. Combine this with a prompt to trigger edit mode. Also works with stdin for piping commands.
-  - **NOTE:** for now, you will also have to set the model to one of the relevant edit models when using this parameter: 
-    - code-davinci-edit-001
-    - text-davinci-edit-001
 - `config`: The path to the `appSettings.json` config file. Defaults to "appSettings.json".
 - `model`: The model ID to use. Defaults to "text-davinci-003".
 - `max-tokens`: The maximum number of tokens to generate in the completion. Defaults to 50.
@@ -42,8 +39,8 @@ You can use the `appSettings.json` file to specify default values for the comman
     "base-domain": "https://api.openai.com"
   },
   "GPT": {
-    "model": "text-davinci-003",
-    "max-tokens": 50,
+    "model": "gpt-3.5-turbo",
+    "max-tokens": 4096,
     "temperature": 1.0,
     "top-p": 0.9,
     "n": 1,
