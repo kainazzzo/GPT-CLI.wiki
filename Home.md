@@ -1,6 +1,6 @@
 # GPT Console Application
 
-This console application allows you to use OpenAI's GPT-3 API for text generation or editing. It provides a convenient command-line interface with a variety of options to customize the text generation process.
+This console application allows you to use OpenAI's GPT API for text generation or editing. It provides a convenient command-line interface with a variety of options to customize the text generation process.
 
 ## Table of Contents
 
