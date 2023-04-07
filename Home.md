@@ -20,18 +20,14 @@ Here is a list of the command-line parameters you can use with this application:
     - text-davinci-edit-001
 - `config`: The path to the `appSettings.json` config file. Defaults to "appSettings.json".
 - `model`: The model ID to use. Defaults to "text-davinci-003".
-- `suffix`: The suffix that comes after a completion of inserted text.
 - `max-tokens`: The maximum number of tokens to generate in the completion. Defaults to 50.
 - `temperature`: The sampling temperature to use, between 0 and 2.
 - `top-p`: The value for nucleus sampling.
 - `n`: The number of completions to generate for each prompt. Defaults to 1.
 - `stream`: Whether to stream back partial progress.
-- `logprobs`: Include the log probabilities on the most likely tokens.
-- `echo`: Echo back the prompt in addition to the completion.
 - `stop`: Up to 4 sequences where the API will stop generating further tokens.
 - `presence-penalty`: Penalty for new tokens based on their presence in the text so far.
 - `frequency-penalty`: Penalty for new tokens based on their frequency in the text so far.
-- `best-of`: Generates `best_of` completions server-side and returns the best one. Defaults to 1.
 - `logit-bias`: Modify the likelihood of specified tokens appearing in the completion.
 - `user`: A unique identifier representing your end-user.
 
@@ -52,12 +48,9 @@ You can use the `appSettings.json` file to specify default values for the comman
     "top-p": 0.9,
     "n": 1,
     "stream": false,
-    "logprobs": null,
-    "echo": false,
     "stop": null,
     "presence-penalty": null,
     "frequency-penalty": null,
-    "best-of": 1,
     "logit-bias": null
   }
 }
