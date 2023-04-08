@@ -58,6 +58,8 @@ The application will use the values specified in this file as defaults. You can 
 
 ### GPT-CLI can also enable chat on any command line
 
+This feature is a work in progress. Currently it's limited to the max-token size for the full chat, and the way it handles chat messages is not the same as the real ChatGPT. Your mileage may vary, but I intend to continue improving it.
+
 Here's an example session:
 
 ```
