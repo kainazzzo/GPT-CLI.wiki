@@ -1,6 +1,6 @@
 # Introducing the New Embed Command for GPT
 
-We are excited to announce the new embed command for GPT, which allows you to create embeddings for data redirected via STDIN. This powerful feature enables you to include context via embeddings, providing data outside of where and when the official OpenAI models are trained. In this blog post, we will showcase the embed command and its options, along with 10 useful examples of how to include context via embeddings.
+I am excited to announce the new embed command for GPT, which allows you to create embeddings for data redirected via STDIN. This powerful feature enables you to include context via embeddings, providing data outside of where and when the official OpenAI models are trained. In this blog post, we will showcase the embed command and its options, along with 10 useful examples of how to include context via embeddings.
 
 ## The Embed Command and Its Options
 
