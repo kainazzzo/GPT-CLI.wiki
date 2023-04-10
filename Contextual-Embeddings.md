@@ -26,13 +26,13 @@ Here are 10 examples of how you can include context via embeddings to enhance yo
    First, create an embedding for the news article:
 
    ```bash
-   cat news_article.txt | gpt embed --chunk-size 1024 > embed.dat
+   cat news_article.txt | gpt embed --chunk-size 512 > embed.dat
    ```
 
    Then, use the embedding to generate a summary:
 
    ```bash
-   gpt --file embed.dat --prompt="Write a summary of the news article." > summary.txt
+   gpt --model "gpt-4" --file embed.dat --prompt="Write a summary of the news article." > summary.txt
    ```
 
 2. **Embed a product description for generating a marketing slogan:**
