@@ -26,6 +26,7 @@ Here is a list of the command-line options you can use with this application:
 - `--frequency-penalty`: Penalty for new tokens based on their frequency in the text so far.
 - `--logit-bias`: Modify the likelihood of specified tokens appearing in the completion.
 - `--user`: A unique identifier representing your end-user.
+- `--file`: One or many files that were saved as embeddings via the embed command. Use this to add context before prompts or chat.
 
 ## Commands: 
 - `chat`: Starts listening in chat mode. (use stdin to apply contextual information)
