@@ -9,25 +9,29 @@ This console application allows you to use OpenAI's GPT API for text generation 
 
 ## Command Line Parameters
 
-Here is a list of the command-line parameters you can use with this application:
+Here is a list of the command-line options you can use with this application:
 
-- `api-key`: Your OpenAI API key.
-- `base-domain`: The base URL for the OpenAI API.
-- `prompt`: The prompt for text generation (required unless using chat mode).
-- `chat`: Starts listening in chat mode. [default: false]
-- `input`: The input text for processing. Combine this with a prompt to trigger edit mode. Also works with stdin for piping commands.
-- `config`: The path to the `appSettings.json` config file. Defaults to "appSettings.json".
-- `model`: The model ID to use. Defaults to "text-davinci-003".
-- `max-tokens`: The maximum number of tokens to generate in the completion. Defaults to 50.
-- `temperature`: The sampling temperature to use, between 0 and 2.
-- `top-p`: The value for nucleus sampling.
-- `n`: The number of completions to generate for each prompt. Defaults to 1.
-- `stream`: Whether to stream back partial progress.
-- `stop`: Up to 4 sequences where the API will stop generating further tokens.
-- `presence-penalty`: Penalty for new tokens based on their presence in the text so far.
-- `frequency-penalty`: Penalty for new tokens based on their frequency in the text so far.
-- `logit-bias`: Modify the likelihood of specified tokens appearing in the completion.
-- `user`: A unique identifier representing your end-user.
+- `--api-key`: Your OpenAI API key.
+- `--base-domain`: The base URL for the OpenAI API.
+- `--prompt`: The prompt for text generation (required for normal operation).
+- `--config`: The path to the `appSettings.json` config file. Defaults to "appSettings.json".
+- `--model`: The model ID to use. Defaults to `gpt-3.5-turbo`.
+- `--max-tokens`: The maximum number of tokens to generate in the completion. Defaults to 50.
+- `--temperature`: The sampling temperature to use, between 0 and 2.
+- `--top-p`: The value for nucleus sampling.
+- `--n`: The number of completions to generate for each prompt. Defaults to 1.
+- `--stream`: Whether to stream back partial progress.
+- `--stop`: Up to 4 sequences where the API will stop generating further tokens.
+- `--presence-penalty`: Penalty for new tokens based on their presence in the text so far.
+- `--frequency-penalty`: Penalty for new tokens based on their frequency in the text so far.
+- `--logit-bias`: Modify the likelihood of specified tokens appearing in the completion.
+- `--user`: A unique identifier representing your end-user.
+
+## Commands: 
+- `chat`: Starts listening in chat mode. (use stdin to apply contextual information)
+- `embed`: Create an embedding from stdin (coming soon)
+- default: Use the --prompt command to generate a single completion/edit. Use STDIN for edits (e.g. `gpt --prompt "translate this to c#" < script.py`)
+
 
 ## Using the appSettings.json File
 
