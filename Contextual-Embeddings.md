@@ -1,46 +1,166 @@
-# Harnessing the Power of Contextual Embeddings
+# Introducing the New Embed Command for GPT
 
-The GPT-CLI is a powerful command line interface that allows users to access the incredible capabilities of OpenAI's GPT, right from their terminal. One of the most recent and exciting additions to GPT-CLI is the `embed` command, which, when combined with the `--file` option, enables users to load embeddings as context for GPT. This article will explore the power of this new feature and how it can be used to enhance your GPT-CLI experience.
+We are excited to announce the new embed command for GPT, which allows you to create embeddings for data redirected via STDIN. This powerful feature enables you to include context via embeddings, providing data outside of where and when the official OpenAI models are trained. In this blog post, we will showcase the embed command and its options, along with 10 useful examples of how to include context via embeddings.
 
-## What are Embeddings?
+## The Embed Command and Its Options
 
-Embeddings are numerical representations of text that capture the semantic meaning and relationships between words, phrases, or even entire documents. By converting text into embeddings, GPT can understand and process the information more efficiently, leading to better results in tasks like text completion, summarization, and translation.
-
-## The Embed Command
-
-The `embed` command in GPT-CLI allows users to generate embeddings for a given input text. These embeddings can then be used as context when running other GPT-CLI commands, such as `completion` or `chat`. By providing GPT with additional context in the form of embeddings, users can improve the model's understanding of the input text and obtain more accurate and relevant results.
-
-## Using the --file Option
-
-The `--file` option, when used with the `embed` command, allows users to load precomputed embeddings from a file. This can be particularly useful when working with large datasets or when you want to reuse embeddings across multiple GPT-CLI commands.
-
-To use the `--file` option, simply provide the path to the file containing the embeddings as an argument:
+The embed command has one primary option: `--chunk-size`. This option allows you to specify the size to chunk down text into embeddable documents. The default value is 1024.
 
 ```bash
-gpt embed --file "path/to/embeddings_file.json"
+gpt embed --chunk-size 1024
 ```
 
-The embeddings file should be in JSON format, with each embedding represented as an array of numbers.
-
-## Example Use Case: Summarizing Text with Contextual Embeddings
-
-Let's say you have a collection of articles on a specific topic, and you want to generate a summary that captures the key points from all the articles. You can use the `embed` command with the `--file` option to load the embeddings for each article and provide them as context for GPT.
-
-First, generate embeddings for each article and save them to a file:
+The `--file` option is used to load previously saved embeddings while prompting. It is not used as a parameter for the embed command itself.
 
 ```bash
-gpt embed --input "path/to/article1.txt" > embeddings_article1.json
-gpt embed --input "path/to/article2.txt" > embeddings_article2.json
+gpt chat --file embed.dat
+gpt --file embed.dat --prompt="prompt here"
 ```
 
-Next, use the `--file` option to load the embeddings and generate a summary:
+## 10 Useful Examples of Including Context via Embeddings
+
+Here are 10 examples of how you can include context via embeddings to enhance your GPT experience:
+
+1. **Embed a news article for summarization:**
+
+   First, create an embedding for the news article:
+
+   ```bash
+   cat news_article.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Then, use the embedding to generate a summary:
+
+   ```bash
+   gpt --file embed.dat --prompt="Write a summary of the news article." > summary.txt
+   ```
+
+2. **Embed a product description for generating a marketing slogan:**
+
+   Create an embedding for the product description:
+
+   ```bash
+   cat product_description.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a marketing slogan:
+
+   ```bash
+   gpt --file embed.dat --prompt="Create a catchy marketing slogan for the product." > slogan.txt
+   ```
+
+3. **Embed a movie script for generating a movie review:**
+
+   Create an embedding for the movie script:
+
+   ```bash
+   cat movie_script.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a movie review:
+
+   ```bash
+   gpt --file embed.dat --prompt="Write a movie review based on the script." > review.txt
+   ```
+
+4. **Embed a research paper for generating a simplified explanation:**
+
+   Create an embedding for the research paper:
+
+   ```bash
+   cat research_paper.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a simplified explanation:
+
+   ```bash
+   gpt --file embed.dat --prompt="Explain the research paper in simple terms." > explanation.txt
+   ```
+
+5. **Embed a recipe for generating a list of alternative ingredients:**
+
+   Create an embedding for the recipe:
+
+   ```bash
+   cat recipe.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a list of alternative ingredients:
+
+   ```bash
+   gpt --file embed.dat --prompt="List some alternative ingredients for the recipe." > alternatives.txt
+   ```
+
+6. **Embed a user manual for generating troubleshooting tips:**
+
+   Create an embedding for the user manual:
+
+   ```bash
+   cat user_manual.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate troubleshooting tips:
+
+   ```bash
+   gpt --file embed.dat --prompt="Provide troubleshooting tips for the device." > tips.txt
+   ```
+
+7. **Embed a historical event for generating a fictional story:**
+
+   Create an embedding for the historical event:
+
+   ```bash
+   cat historical_event.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a fictional story:
+
+   ```bash
+   gpt --file embed.dat --prompt="Write a fictional story based on the historical event." > story.txt
+   ```
+
+8. **Embed a list of facts for generating a trivia quiz:**
+
+   Create an embedding for the list of facts:
+
+   ```bash
+   cat facts.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a trivia quiz:
+
+   ```bash
+   gpt --file embed.dat --prompt="Create a trivia quiz based on the facts." > quiz.txt
+   ```
+9. **Embed a scientific article for generating a list of potential applications:**
+
+   Create an embedding for the scientific article:
+
+   ```bash
+   cat scientific_article.txt | gpt embed --chunk-size 1024 > embed.dat
+   ```
+
+   Use the embedding to generate a list of potential applications:
+
+   ```bash
+   gpt --file embed.dat --prompt="List potential applications of the findings in the scientific article." > applications.txt
+   ```
+
+10 ** Crawl a directory for .cs files and blog about the code:**
 
 ```bash
-gpt completion --prompt "Summarize the key points from the articles" --file "embeddings_article1.json" --file "embeddings_article2.json" > summary.txt
+find . -name "*.cs" -exec cat {} \; > combined_source_files.txt | gpt embed > embed.dat
+gpt --file embed.dat --prompt="Write a blog post in markdown format explaining the details of the source code in the embedded context." > blog_post.md
 ```
 
-GPT will now generate a summary that takes into account the context provided by the embeddings, resulting in a more accurate and comprehensive summary of the articles.
+**Alternatively, you can use `gpt chat` with the embed.dat file, and have a conversation about the source code:**
 
-## Conclusion
+```bash
+gpt chat --file embed.dat
+```
 
-The `embed` command, combined with the `--file` option, unlocks new possibilities for using GPT-CLI. By leveraging the power of contextual embeddings, users can enhance GPT's understanding of input text and obtain more accurate results in various tasks. Whether you're working with large datasets or simply want to provide additional context for GPT, the `embed` command and the `--file` option are valuable tools in your GPT-CLI arsenal.
+The new embedding funcgtionality for GPT-CLI provides a powerful feature that allows you to include context, enabling you to generate more accurate and personalized results. 
+
+With just a few commands, you can create embeddings for various types of data, such as news articles, product descriptions, movie scripts, research papers, and more. 
+
+The 10 examples provided demonstrate how the embed command can be used to enhance your GPT experience and improve the quality of your results.
