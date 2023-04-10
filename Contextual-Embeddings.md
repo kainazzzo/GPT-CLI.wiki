@@ -146,7 +146,7 @@ Here are 10 examples of how you can include context via embeddings to enhance yo
    gpt --file embed.dat --prompt="List potential applications of the findings in the scientific article." > applications.txt
    ```
 
-10 ** Crawl a directory for .cs files and blog about the code:**
+10 **Crawl a directory for .cs files and blog about the code:**
 
 ```bash
 find . -name "*.cs" -exec cat {} \; > combined_source_files.txt | gpt embed > embed.dat
