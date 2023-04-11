@@ -7,14 +7,27 @@ I am excited to announce the new embed command for GPT, which allows you to crea
 The embed command has one primary option: `--chunk-size`. This option allows you to specify the size to chunk down text into embeddable documents. The default value is 1024.
 
 ```bash
-gpt embed --chunk-size 1024
+# Load a file redirected to STDIN and output embedding to STDOUT
+gpt embed --chunk-size 1024 < input.txt
+
+# or pipe output from other commands into STDIN.
+# Strip html tags from a web GET request, and save an embedding to input.dat
+curl http://weburl | sed 's/<[^>]\+>/ /g' | gpt embed > input.dat
 ```
 
 The `--file` option is used to load previously saved embeddings while prompting. It is not used as a parameter for the embed command itself.
 
 ```bash
+# Start a chat with a previously created embed as context
 gpt chat --file embed.dat
+
+# Generate a completion for a single prompt with embed.dat as context
 gpt --file embed.dat --prompt="prompt here"
+
+# Edit a file with a single prompt using an embedding as context
+gpt embed python_latestdocs.txt
+gpt --file python_latestdocs.dat --prompt="Convert to python" < Program.cs
+# In this example, you can see how you might load a new document as context, while providing the full text of another document for editing purposes
 ```
 
 ## 10 Useful Examples of Including Context via Embeddings
