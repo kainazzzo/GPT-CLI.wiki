@@ -1,6 +1,6 @@
 # Introducing the New Embed Command for GPT
 
-I am excited to announce the new embed command for GPT, which allows you to create embeddings for data redirected via STDIN. This powerful feature enables you to include context via embeddings, providing data outside of where and when the official OpenAI models are trained. In this blog post, we will showcase the embed command and its options, along with 10 useful examples of how to include context via embeddings.
+I am excited to announce the new embed command for GPT, which allows you to create embeddings for data redirected via STDIN. This powerful feature enables you to include context via embeddings, providing data outside of where and when the official OpenAI models are trained. In this blog post, we will showcase the embed command and its options, along with some examples of how to include context via embeddings.
 
 ## The Embed Command and Its Options
 
@@ -30,9 +30,9 @@ gpt --file python_latestdocs.dat --prompt="Convert to python" < Program.cs
 # In this example, you can see how you might load a new document as context, while providing the full text of another document for editing purposes
 ```
 
-## 10 Useful Examples of Including Context via Embeddings
+## Examples of including context via embeddings
 
-Here are 10 examples of how you can include context via embeddings to enhance your GPT experience:
+Here are some examples of how you can include context via embeddings to enhance your GPT experience:
 
 1. **Embed a news article for summarization:**
 
@@ -162,8 +162,9 @@ Here are 10 examples of how you can include context via embeddings to enhance yo
 10. **Crawl a directory for .cs files and blog about the code:**
 
 ```bash
-find . -name "*.cs" -exec cat {} \; > combined_source_files.txt | gpt embed > embed.dat
-gpt --file embed.dat --prompt="Write a blog post in markdown format explaining the details of the source code in the embedded context." > blog_post.md
+find . -name "*.cs" -exec cat {} \; > combined_source_files.txt
+gpt embed > embed.dat < combined_source_files.txt
+gpt --file embed.dat --prompt="Write a blog post in markdown format explaining the details of (specific topic about code in the embedded context)" > blog_post.md
 ```
 
 **Alternatively, you can use `gpt chat` with the embed.dat file, and have a conversation about the source code:**
@@ -171,5 +172,6 @@ gpt --file embed.dat --prompt="Write a blog post in markdown format explaining t
 ```bash
 gpt chat --file embed.dat
 ```
+
 
 Embedding context via GPT can greatly enhance the user experience by allowing for more personalized and efficient generation of content. From summarizing news articles to generating marketing slogans, to writing blog posts and wiki articles, there are a variety of ways to utilize embeddings to improve productivity and creativity. By following the examples provided in this post, users can explore the full potential of GPT and discover new ways to incorporate embeddings into their workflow.
